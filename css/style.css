@@ -1,0 +1,120 @@
+/* Myanmar Census (fuente secundaria del manual): se usa la instalada en el equipo o el archivo en assets/fonts/ si se dispone de licencia web. */
+@font-face{font-family:"Myanmar Census";src:local("Myanmar Census"),url("../assets/fonts/MyanmarCensus.woff2") format("woff2");font-display:swap}
+/* =========================================================
+   QORANTA · style.css — estilos generales y compartidos
+   Variables, tipografías, cabecera, menú, botones,
+   contenedores, pie de página, utilidades y responsive base.
+   ========================================================= */
+:root{
+  --verde-oscuro:#003A13; --amarillo-oliva:#BA9C00; --verde-claro:#DAEAC4; --blanco:#FFFFFF;
+  --texto:#16251a; --texto-suave:#3d5444;
+  --fuente-titulos:Georgia,"Gelasio","Times New Roman",serif;                       /* Georgia Bold */
+  --fuente-secundaria:"Myanmar Census","Lora",Georgia,serif;              /* sustituta web de Myanmar Census */
+  --alto-cabecera:76px; --margen:clamp(20px,5vw,72px); --radio:18px;
+  --sombra:0 10px 30px rgba(0,58,19,.14); --sombra-fuerte:0 18px 44px rgba(0,58,19,.26);
+  --transicion:.35s cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--alto-cabecera) + 12px)}
+body{margin:0;font-family:var(--fuente-secundaria);font-size:1.05rem;line-height:1.65;color:var(--texto);background:var(--blanco);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{font-family:var(--fuente-titulos);font-weight:700;line-height:1.18;margin:0 0 .6em;color:var(--verde-oscuro)}
+h1{font-size:clamp(2rem,5vw,3.6rem)} h2{font-size:clamp(1.65rem,3.4vw,2.5rem)} h3{font-size:clamp(1.2rem,2vw,1.5rem)}
+p{margin:0 0 1em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarillo-oliva);outline-offset:3px;border-radius:4px}
+.enlace-saltar{position:absolute;left:-999px;top:0;background:var(--amarillo-oliva);color:var(--verde-oscuro);padding:.7rem 1rem;z-index:200}
+.enlace-saltar:focus{left:8px;top:8px}
+.contenedor{width:min(1180px,100% - 2*var(--margen));margin-inline:auto}
+
+/* ---------- Cabecera y menú ---------- */
+.cabecera-principal{position:sticky;top:0;z-index:100;background:var(--verde-oscuro);height:var(--alto-cabecera);transition:box-shadow var(--transicion)}
+.cabecera-principal--con-sombra{box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.cabecera-principal__interior{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cabecera-principal__logo-enlace{display:flex;align-items:center;padding:6px 0}
+.cabecera-principal__logo{height:46px;width:auto;max-width:none}
+.menu-principal__lista{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.menu-principal__enlace{position:relative;display:block;padding:.6rem .95rem;color:var(--blanco);text-decoration:none;font-size:.98rem;letter-spacing:.03em;transition:color var(--transicion)}
+.menu-principal__enlace::after{content:"";position:absolute;left:.95rem;right:.95rem;bottom:.2rem;height:2px;background:var(--amarillo-oliva);transform:scaleX(0);transform-origin:left;transition:transform var(--transicion)}
+.menu-principal__enlace:hover,.menu-principal__enlace--activo{color:var(--amarillo-oliva)}
+.menu-principal__enlace:hover::after,.menu-principal__enlace--activo::after{transform:scaleX(1)}
+.boton-hamburguesa{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;padding:0;position:relative}
+.boton-hamburguesa__linea,.boton-hamburguesa__linea::before,.boton-hamburguesa__linea::after{content:"";position:absolute;left:11px;width:26px;height:2px;background:var(--blanco);transition:transform var(--transicion),opacity var(--transicion)}
+.boton-hamburguesa__linea{top:23px}.boton-hamburguesa__linea::before{left:0;top:-8px}.boton-hamburguesa__linea::after{left:0;top:8px}
+.boton-hamburguesa[aria-expanded="true"] .boton-hamburguesa__linea{background:transparent}
+.boton-hamburguesa[aria-expanded="true"] .boton-hamburguesa__linea::before{transform:translateY(8px) rotate(45deg)}
+.boton-hamburguesa[aria-expanded="true"] .boton-hamburguesa__linea::after{transform:translateY(-8px) rotate(-45deg)}
+@media (max-width:900px){
+  .boton-hamburguesa{display:block}
+  .menu-principal{position:absolute;top:var(--alto-cabecera);left:0;right:0;background:var(--verde-oscuro);max-height:0;overflow:hidden;transition:max-height .45s ease;border-top:1px solid rgba(255,255,255,.1)}
+  .menu-principal--abierto{max-height:80vh}
+  .menu-principal__lista{flex-direction:column;padding:.5rem var(--margen) 1.2rem}
+  .menu-principal__enlace{padding:.95rem 0;font-size:1.05rem}
+  .menu-principal__enlace::after{left:0;right:auto;width:36px}
+  .cabecera-principal__logo{height:40px}
+}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.5rem;border-radius:999px;border:2px solid transparent;font-family:var(--fuente-secundaria);font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;transition:transform var(--transicion),background var(--transicion),color var(--transicion),box-shadow var(--transicion)}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--sombra)}.btn:active{transform:translateY(0)}
+.btn--primario{background:var(--amarillo-oliva);color:var(--verde-oscuro)}.btn--primario:hover{background:#d4b300}
+.btn--secundario{background:transparent;color:var(--blanco);border-color:var(--blanco)}.btn--secundario:hover{background:var(--blanco);color:var(--verde-oscuro)}
+.btn--oscuro{background:var(--verde-oscuro);color:var(--blanco)}.btn--oscuro:hover{background:#005a1f}
+.btn--contorno{background:transparent;color:var(--verde-oscuro);border-color:var(--verde-oscuro)}.btn--contorno:hover{background:var(--verde-oscuro);color:var(--blanco)}
+.btn--whatsapp{background:var(--verde-oscuro);color:var(--blanco);border-color:var(--verde-oscuro)}.btn--whatsapp:hover{background:var(--amarillo-oliva);color:var(--verde-oscuro);border-color:var(--amarillo-oliva)}
+.grupo-botones{display:flex;flex-wrap:wrap;gap:.9rem}
+
+/* ---------- Secciones ---------- */
+.seccion{padding:clamp(52px,8vw,92px) 0}
+.seccion--clara{background:var(--verde-claro)}
+.seccion--oscura{background:var(--verde-oscuro);color:var(--blanco)}
+.seccion--oscura h2,.seccion--oscura h3{color:var(--blanco)}
+.seccion__encabezado{max-width:720px;margin-bottom:2.4rem}
+.seccion__encabezado--centrado{margin-inline:auto;text-align:center}
+.seccion__etiqueta{display:inline-block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--verde-oscuro);margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:3px solid var(--amarillo-oliva)}
+.seccion--oscura .seccion__etiqueta{color:var(--amarillo-oliva)}
+.encabezado-pagina{background-color:var(--verde-oscuro);background-image:linear-gradient(105deg,rgba(0,58,19,.9) 0%,rgba(0,58,19,.72) 55%,rgba(0,58,19,.45) 100%),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85"),url("../assets/img/inicio/hero-paisaje-valle-mantaro.svg");background-size:cover;background-position:center;color:var(--blanco);padding:clamp(48px,7vw,84px) 0;position:relative;overflow:hidden}
+.encabezado-pagina h1{color:var(--blanco);margin-bottom:.4em}
+.encabezado-pagina p{max-width:680px;opacity:.92;margin:0}
+.encabezado-pagina::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:var(--amarillo-oliva);opacity:.18}
+.encabezado-pagina .contenedor{position:relative;z-index:1}
+.enlace-flecha{font-weight:700;color:var(--verde-oscuro);text-decoration:none;border-bottom:2px solid var(--amarillo-oliva);padding-bottom:2px;transition:color var(--transicion)}
+.enlace-flecha:hover{color:var(--amarillo-oliva)}
+.seccion--oscura .enlace-flecha{color:var(--blanco)}
+
+/* ---------- Marco de imagen (con respaldo si falta la foto) ---------- */
+.marco-imagen{position:relative;overflow:hidden;border-radius:var(--radio);background:linear-gradient(135deg,var(--verde-claro),#b3cf93);aspect-ratio:4/3}
+.marco-imagen::before{content:attr(data-etiqueta);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;font-size:.85rem;font-style:italic;color:var(--verde-oscuro);opacity:.8}
+.marco-imagen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+
+/* ---------- Animación de aparición ---------- */
+.revelar{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease;transition-delay:var(--retraso,0s)}
+.revelar.es-visible{opacity:1;transform:none}
+.sin-js .revelar{opacity:1;transform:none}
+
+/* ---------- Pie de página ---------- */
+.pie-pagina{background:var(--verde-oscuro);color:var(--blanco);padding:56px 0 24px}
+.pie-pagina__rejilla{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:2.5rem}
+.pie-pagina__logo{height:48px;width:auto;max-width:none;margin-bottom:1rem}
+.pie-pagina h3{color:var(--amarillo-oliva);font-size:1.05rem}
+.pie-pagina ul{list-style:none;margin:0;padding:0}.pie-pagina li{margin-bottom:.4rem}
+.pie-pagina a{text-decoration:none;opacity:.9}.pie-pagina a:hover{color:var(--amarillo-oliva);opacity:1}
+.pie-pagina__derechos{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.18);font-size:.85rem;opacity:.8;text-align:center}
+@media (max-width:800px){.pie-pagina__rejilla{grid-template-columns:1fr;gap:1.8rem}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .revelar{opacity:1;transform:none}
+}
+[hidden]{display:none!important}
+
+/* ---------- Redes sociales (cabecera de pie y contacto) ---------- */
+.lista-redes{display:flex;gap:.6rem;list-style:none;margin:1rem 0 0;padding:0}
+.lista-redes__enlace{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid currentColor;transition:transform var(--transicion),background var(--transicion),color var(--transicion)}
+.lista-redes--pie .lista-redes__enlace{color:var(--blanco);opacity:1}
+.lista-redes__enlace:hover{transform:translateY(-4px);background:var(--amarillo-oliva);color:var(--verde-oscuro);border-color:var(--amarillo-oliva)}
+.lista-redes--contacto .lista-redes__enlace{color:var(--verde-oscuro)}
+.lista-redes--contacto .lista-redes__enlace:hover{background:var(--verde-oscuro);color:var(--amarillo-oliva);border-color:var(--verde-oscuro)}
+/* indicador de progreso reutilizable */
+.indicador-progreso{height:8px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin:1.2rem 0}
+.indicador-progreso__relleno{height:100%;width:12.5%;background:var(--amarillo-oliva);border-radius:6px;transition:width .6s ease}

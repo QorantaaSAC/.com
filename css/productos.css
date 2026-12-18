@@ -1,0 +1,26 @@
+/* QORANTA · productos.css — catálogo, tarjetas y modal */
+.rejilla-productos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.tarjeta-producto{display:flex;flex-direction:column;background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden;transition:transform var(--transicion),box-shadow var(--transicion)}
+.tarjeta-producto:hover,.tarjeta-producto:focus-within{transform:translateY(-8px);box-shadow:var(--sombra-fuerte)}
+.tarjeta-producto__imagen{border-radius:0;aspect-ratio:4/3;cursor:pointer;width:100%;border:0;padding:0;display:block}
+.tarjeta-producto:hover .tarjeta-producto__imagen img{transform:scale(1.08)}
+.tarjeta-producto__cuerpo{display:flex;flex-direction:column;flex:1;padding:1.4rem}
+.tarjeta-producto__numero{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amarillo-oliva);font-weight:700;filter:brightness(.8)}
+.tarjeta-producto__nombre{margin:.2rem 0 .5rem}
+.tarjeta-producto__descripcion{color:var(--texto-suave);flex:1;font-size:.98rem}
+.tarjeta-producto__acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}
+.tarjeta-producto__acciones .btn{flex:1 1 auto;min-height:44px;padding:.55rem 1rem;font-size:.92rem}
+.nota-imagenes{margin-top:2rem;font-size:.88rem;font-style:italic;color:var(--texto-suave);text-align:center}
+
+/* Modal de detalle (elemento <dialog> accesible) */
+.modal-producto{border:0;padding:0;border-radius:var(--radio);width:min(860px,94vw);max-height:92vh;overflow:auto;box-shadow:var(--sombra-fuerte);opacity:0;transform:translateY(20px) scale(.97);transition:opacity .35s ease,transform .35s ease,overlay .35s allow-discrete,display .35s allow-discrete}
+.modal-producto[open]{opacity:1;transform:none}
+@starting-style{.modal-producto[open]{opacity:0;transform:translateY(20px) scale(.97)}}
+.modal-producto::backdrop{background:rgba(0,30,8,.65);backdrop-filter:blur(3px)}
+.modal-producto__contenido{display:grid;grid-template-columns:1fr 1fr}
+.modal-producto__imagen{border-radius:0;aspect-ratio:auto;min-height:340px}
+.modal-producto__texto{padding:2rem 1.8rem;display:flex;flex-direction:column;justify-content:center}
+.modal-producto__cerrar{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--verde-oscuro);color:var(--blanco);font-size:1.4rem;cursor:pointer;transition:background var(--transicion)}
+.modal-producto__cerrar:hover{background:var(--amarillo-oliva);color:var(--verde-oscuro)}
+@media (max-width:1000px){.rejilla-productos{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.rejilla-productos{grid-template-columns:1fr}.modal-producto__contenido{grid-template-columns:1fr}.modal-producto__imagen{min-height:220px;aspect-ratio:16/10}}

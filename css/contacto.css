@@ -1,0 +1,22 @@
+/* QORANTA · contacto.css */
+.contacto__rejilla{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.tarjeta-contacto{padding:1.8rem;background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);transition:transform var(--transicion)}
+.tarjeta-contacto:hover{transform:translateY(-5px)}
+.tarjeta-contacto__icono{width:50px;height:50px;padding:12px;border-radius:50%;background:var(--verde-oscuro);color:var(--amarillo-oliva);margin-bottom:1rem}
+.tarjeta-contacto__pendiente{font-style:italic;color:var(--texto-suave)}
+.bloque-whatsapp-grande{margin-top:2rem;padding:clamp(1.8rem,4vw,3rem);border-radius:var(--radio);background:var(--verde-oscuro);color:var(--blanco);text-align:center}
+.bloque-whatsapp-grande h2{color:var(--blanco)}
+@media (max-width:700px){.contacto__rejilla{grid-template-columns:1fr}}
+
+/* ---------- Mapa interactivo ---------- */
+.contacto__rejilla{grid-template-columns:repeat(2,1fr)}
+.tarjeta-contacto p a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--amarillo-oliva)}
+.tarjeta-contacto .btn{margin-top:.4rem}
+.bloque-mapa{margin-top:2rem;padding:1.2rem;background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra)}
+.bloque-mapa__barra{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.bloque-mapa__vistas{display:flex;gap:.5rem}
+.galeria__filtro{min-height:44px;padding:.5rem 1.2rem;border-radius:999px;border:2px solid var(--verde-oscuro);background:transparent;color:var(--verde-oscuro);font-family:var(--fuente-secundaria);font-weight:700;cursor:pointer;transition:all var(--transicion)}
+.galeria__filtro:hover,.galeria__filtro[aria-pressed="true"]{background:var(--verde-oscuro);color:var(--blanco)}
+.bloque-mapa__marco{border-radius:14px;overflow:hidden;aspect-ratio:16/8;min-height:320px}
+.bloque-mapa__marco iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:700px){.contacto__rejilla{grid-template-columns:1fr}.bloque-mapa__marco{aspect-ratio:4/5;min-height:360px}}

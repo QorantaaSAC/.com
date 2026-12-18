@@ -1,0 +1,24 @@
+/* QORANTA · historia.css — línea de tiempo (horizontal en escritorio, vertical en móvil) */
+.bloque-intro-historia{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.bloque-intro-historia__imagen{aspect-ratio:4/3;box-shadow:var(--sombra-fuerte)}
+.linea-tiempo{position:relative;list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.linea-tiempo::before,.linea-tiempo__progreso{content:"";position:absolute;left:0;right:0;top:22px;height:4px;border-radius:2px;background:rgba(0,58,19,.15)}
+.linea-tiempo__progreso{background:var(--amarillo-oliva);transform:scaleX(0);transform-origin:left;transition:transform 2.2s ease .2s}
+.linea-tiempo.es-visible .linea-tiempo__progreso{transform:scaleX(1)}
+.hito{position:relative;padding-top:60px;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;transition-delay:calc(var(--i)*.5s + .3s)}
+.linea-tiempo.es-visible .hito{opacity:1;transform:none}
+.hito__punto{position:absolute;top:10px;left:0;width:28px;height:28px;border-radius:50%;background:var(--verde-oscuro);border:5px solid var(--amarillo-oliva);box-shadow:0 0 0 6px var(--verde-claro)}
+.hito__anio{font-family:var(--fuente-titulos);font-weight:700;font-size:2.4rem;color:var(--verde-oscuro);line-height:1}
+.hito__tarjeta{margin-top:.8rem;padding:1.4rem;background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);height:calc(100% - 3.4rem);transition:transform var(--transicion)}
+.hito__tarjeta:hover{transform:translateY(-6px)}
+.hito--pendiente .hito__punto{background:var(--blanco);border-color:var(--verde-oscuro)}
+.hito--pendiente .hito__tarjeta{border:2px dashed var(--verde-oscuro);box-shadow:none;background:transparent}
+.sin-js .hito{opacity:1;transform:none}
+@media (max-width:860px){
+  .bloque-intro-historia{grid-template-columns:1fr}
+  .linea-tiempo{grid-template-columns:1fr;gap:2rem;padding-left:46px}
+  .linea-tiempo::before,.linea-tiempo__progreso{left:13px;right:auto;top:0;bottom:0;width:4px;height:auto}
+  .linea-tiempo__progreso{transform:scaleY(0);transform-origin:top}
+  .linea-tiempo.es-visible .linea-tiempo__progreso{transform:scaleY(1)}
+  .hito{padding-top:0}.hito__punto{left:-46px;top:2px}.hito__tarjeta{height:auto}
+}

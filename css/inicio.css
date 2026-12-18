@@ -1,0 +1,37 @@
+/* QORANTA · inicio.css — hero, presentación, CTA de contacto */
+.bloque-hero{position:relative;min-height:calc(100svh - var(--alto-cabecera));min-height:max(560px,calc(100svh - var(--alto-cabecera)));display:flex;align-items:center;color:var(--blanco);
+  background-image:linear-gradient(105deg,rgba(0,58,19,.92) 0%,rgba(0,58,19,.72) 45%,rgba(0,58,19,.25) 100%),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85"),url("../assets/img/inicio/hero-paisaje-valle-mantaro.svg"),linear-gradient(135deg,#003A13,#0d5a26);
+  background-size:cover;background-position:center}
+.bloque-hero__contenido{max-width:720px;padding:3rem 0 5rem}
+.bloque-hero__logo{width:min(240px,60%);margin-bottom:1.6rem;animation:entrada-hero 1s ease both}
+.bloque-hero__etiqueta{font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amarillo-oliva);font-weight:700;margin-bottom:1rem;animation:entrada-hero 1s .1s ease both}
+.bloque-hero__titulo{color:var(--blanco);animation:entrada-hero 1s .2s ease both}
+.bloque-hero__descripcion{font-size:1.15rem;max-width:600px;margin-bottom:2rem;animation:entrada-hero 1s .35s ease both}
+.bloque-hero .grupo-botones{animation:entrada-hero 1s .5s ease both}
+.bloque-hero__indicador-scroll{position:absolute;left:50%;bottom:22px;width:26px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:14px;transform:translateX(-50%)}
+.bloque-hero__indicador-scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:var(--amarillo-oliva);border-radius:2px;animation:rueda 1.8s infinite}
+@keyframes entrada-hero{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes rueda{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+
+.bloque-presentacion__rejilla{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.bloque-presentacion__imagen{aspect-ratio:5/4;box-shadow:var(--sombra-fuerte)}
+.bloque-presentacion__imagen:hover img{transform:scale(1.05)}
+.bloque-productos-destacados__pie{margin-top:2.4rem;text-align:center}
+.bloque-historia-vista{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.bloque-historia-vista__anio{font-family:var(--fuente-titulos);font-weight:700;font-size:clamp(4.5rem,12vw,9rem);line-height:1;color:var(--amarillo-oliva)}
+.bloque-contacto-cta{text-align:center}
+.bloque-contacto-cta .contenedor{max-width:760px}
+.bloque-contacto-cta .grupo-botones{justify-content:center}
+@media (max-width:860px){.bloque-presentacion__rejilla,.bloque-historia-vista{grid-template-columns:1fr}.bloque-hero{background-position:65% center}}
+
+/* ---------- Nuestra Planta: secuencia del proceso (sin imágenes) ---------- */
+.secuencia{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem 2.2rem;list-style:none;margin:0;padding:0;counter-reset:paso}
+.secuencia__paso{position:relative;padding:1.5rem 1.3rem;border-radius:var(--radio);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);transition:transform var(--transicion),background var(--transicion),color var(--transicion)}
+.secuencia__paso:hover{transform:translateY(-6px);background:var(--verde-claro);color:var(--verde-oscuro)}
+.secuencia__paso:hover .secuencia__nombre{color:var(--verde-oscuro)}
+.secuencia__paso:not(:nth-child(4n)):not(:last-child)::after{content:"→";position:absolute;right:-1.7rem;top:50%;transform:translateY(-50%);color:var(--amarillo-oliva);font-size:1.5rem}
+.secuencia__num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--amarillo-oliva);color:var(--verde-oscuro);font-family:var(--fuente-titulos);font-weight:700;margin-bottom:.9rem}
+.secuencia__nombre{font-size:1.3rem;margin-bottom:.4rem}
+.secuencia__descripcion{margin:0;font-size:.96rem}
+@media (max-width:1000px){.secuencia{grid-template-columns:repeat(2,1fr)}.secuencia__paso:not(:nth-child(4n)):not(:last-child)::after{content:none}.secuencia__paso:nth-child(odd):not(:last-child)::after{content:"→";right:-1.7rem}}
+@media (max-width:560px){.secuencia{grid-template-columns:1fr}.secuencia__paso::after{content:none!important}.secuencia__paso:not(:last-child)::before{content:"↓";position:absolute;left:1.9rem;bottom:-1.7rem;color:var(--amarillo-oliva);font-size:1.4rem}}

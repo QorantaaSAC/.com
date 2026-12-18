@@ -1,0 +1,23 @@
+/* QORANTA · nosotros.css — presentación, misión, visión, atributos */
+.bloque-quienes-somos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.bloque-quienes-somos__imagen{aspect-ratio:4/3;box-shadow:var(--sombra-fuerte)}
+.datos-institucionales{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:.6rem}
+.datos-institucionales li{padding-left:1.2rem;position:relative}
+.datos-institucionales li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--amarillo-oliva)}
+.bloque-mision-vision{position:relative;overflow:hidden}
+.bloque-mision-vision__rejilla{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;position:relative;z-index:1}
+.decorado-maiz{position:absolute;border-radius:0 100% 0 100%;background:var(--amarillo-oliva);opacity:.12;pointer-events:none}
+.decorado-maiz--a{width:340px;height:340px;right:-90px;top:-70px;transform:rotate(15deg)}
+.decorado-maiz--b{width:260px;height:260px;left:-80px;bottom:-60px;transform:rotate(200deg)}
+.tarjeta-identidad{position:relative;padding:clamp(1.8rem,4vw,2.8rem);border-radius:var(--radio);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(2px);transition:transform var(--transicion),background var(--transicion),box-shadow var(--transicion),color var(--transicion)}
+.tarjeta-identidad:hover{transform:translateY(-8px) perspective(900px) rotateX(2deg);background:var(--verde-claro);color:var(--verde-oscuro);box-shadow:var(--sombra-fuerte)}
+.tarjeta-identidad:hover .tarjeta-identidad__titulo{color:var(--verde-oscuro)}
+.tarjeta-identidad__icono{width:58px;height:58px;padding:13px;border-radius:50%;background:var(--amarillo-oliva);color:var(--verde-oscuro);margin-bottom:1.1rem}
+.tarjeta-identidad__titulo{color:var(--amarillo-oliva)!important;transition:color var(--transicion)}
+.tarjeta-identidad--vision{margin-top:2.4rem}
+.tarjeta-identidad__texto{font-size:1.1rem;margin:0}
+.bloque-atributos__lista{display:flex;flex-wrap:wrap;gap:.8rem;list-style:none;margin:0 0 1rem;padding:0}
+.bloque-atributos__item{padding:.6rem 1.3rem;border-radius:999px;background:var(--blanco);border:2px solid var(--verde-oscuro);font-weight:700;color:var(--verde-oscuro);transition:background var(--transicion),color var(--transicion)}
+.bloque-atributos__item:hover{background:var(--verde-oscuro);color:var(--blanco)}
+.nota-validacion{font-size:.9rem;color:var(--texto-suave);font-style:italic}
+@media (max-width:860px){.bloque-quienes-somos,.bloque-mision-vision__rejilla{grid-template-columns:1fr}.tarjeta-identidad--vision{margin-top:0}}
